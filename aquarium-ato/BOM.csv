@@ -1,0 +1,39 @@
+#,Category,Part,Qty,Spec / size,Used for,Approx. cost (USD),Buy link,Alternative link,Notes,From feeder spares?
+1,Sensors,XKC-Y25-NPN non-contact liquid level sensor,5,"5-24 V, NPN output, 4 wires (brown/blue/yellow/black MODE)",FILL + HIGH on each tank (4) + optional reservoir (1),40.00,https://www.amazon.com/s?k=XKC-Y25-NPN+non+contact+liquid+level+sensor,,Set MODE so OUT pulls LOW when DRY. 4 needed if you skip the reservoir sensor (-$8),no - buy
+2,Electronics,"4-channel 5V relay module, optocoupled, low-level trigger",1,"10 A contacts, JD-VCC jumper",Sensors switch the pumps (R1-R4),8.00,https://www.amazon.com/s?k=4+channel+5V+relay+module+optocoupler+low+level+trigger,,,no - buy
+3,Pumps,12V peristaltic pump,2,"~100 ml/min, 3x5 mm tube, ~0.2-0.3 A",One per tank; cannot siphon,20.00,https://www.amazon.com/s?k=12V+peristaltic+pump+3x5mm+tube,,Measure ml/min and enter it on the web page,no - buy
+4,Electronics,Schottky diode BAT43 (DO-35),5,small signal Schottky,D1-D5: ESP32 taps on the sensor lines,6.00,https://www.amazon.com/s?k=BAT43+schottky+diode+pack,https://www.amazon.com/s?k=1N5817+schottky+diode+pack,1N5817 also works (stand it upright: DO-41 body is wider than 2.54 mm),no - buy
+5,Wiring,Flat Cat6 cable 25 ft,1,8 conductors,Tank B sensors (20 ft run),8.00,https://www.amazon.com/s?k=flat+cat6+ethernet+cable+25ft,,Cut off the RJ45 plugs,no - buy
+6,Wiring,PG7 cable glands,3,"nylon, 12.7 mm hole",Enclosure back wall,6.00,https://www.amazon.com/s?k=PG7+cable+gland+nylon,,Pack,no - buy
+7,Wiring,Wago 221 lever connectors,1,assortment,12V pump power splits,8.00,https://www.amazon.com/s?k=wago+221+lever+nuts+assortment,,,no - buy
+8,Power,Mechanical 24-hr outlet timer,1,15-min segments,Independent daily run-time cap on the 12V supply,8.00,https://www.amazon.com/s?k=24+hour+mechanical+outlet+timer,,e.g. 2 x 15 min windows,no - buy
+9,Plumbing,Airline tubing 50 ft,1,1/4 in OD silicone or standard,Reservoir -> pumps -> tanks,10.00,https://www.amazon.com/s?k=aquarium+airline+tubing+50ft+silicone,,,no - buy
+10,Plumbing,Barbed reducer / connector assortment,1,3 mm / 4 mm barbs,Pump tube (3x5) to airline,7.00,https://www.amazon.com/s?k=barbed+tube+connector+reducer+assortment+3mm+4mm,,,no - buy
+11,Hardware,M3 screw + nut assortment (stainless),1,needs 10x M3x14 + 10x M3 nut for the sensor mounts,"Sensor holder locks, lid bulkhead",7.00,https://www.amazon.com/s?k=M3+screw+nut+assortment+stainless,,Feeder spares cover 4x M3x14 only,no - buy (top-up)
+12,Hardware,3M VHB tape 1 in,1,,Sensor bases on glass / bucket,6.00,https://www.amazon.com/s?k=3M+VHB+tape+1+inch,,,no - buy
+13,Plumbing,5-gal bucket + lid,1,,Reservoir,5.00,Home Depot / Lowe's,,2 in hole in the lid for the printed bulkhead,no - buy
+14,Wiring,JST-XH crimp kit (housings + crimps),1,2.50 mm,Plugs for J2/J3 if your spares have no XH housings,0.00,https://www.amazon.com/s?k=JST+XH+2.54mm+connector+crimp+kit,,"OPTIONAL: about $10 if needed, not in total",maybe
+15,Electronics,ESP32 DevKit V1 30-pin (WROOM-32),1,,Monitor (GPIO 32/33/25/26/27 + LED GPIO2),0.00 (spare),,,,yes - feeder #1
+16,Power,12 V DC power supply,1,">= 1.5 A, 5.5x2.1",Pumps + main board (about 1 A),0.00 (spare),,,,yes - feeder #18
+17,Power,Panel-mount DC jack 5.5x2.1 M8,1,8.2 mm hole,Enclosure left wall,0.00 (spare),,,,yes - feeder #19
+18,Power,MP1584EN fixed 5 V buck,1,1.8 A,"5 V for ESP32, relay board, sensors (~0.6 A)",0.00 (spare),,,,yes - feeder #20
+19,Electronics,"Perfboard 50 x 70 mm, uncut",1,,Main board (snaps into the enclosure pocket),0.00 (spare),,,,yes - feeder #4
+20,Electronics,Female header strip (2 x 15),2,,ESP32 sockets,0.00 (spare),,,,yes - feeder #5
+21,Electronics,Screw terminal 2-pos 5.08 mm,1,,J1 12 V in,0.00 (spare),,,,yes - feeder #6
+22,Electronics,JST-XH 4-pin vertical header,2,B4B-XH-A,"J2 Tank A, J3 Tank B sensor plugs",0.00 (spare),,,,yes - feeder #7
+23,Electronics,Male header pins,10,,"MP1584 legs (4) + J4 reservoir (3) + J5 relay (6, or use 2 strips)",0.00 (spare),,,,yes - feeder #8
+24,Electronics,Solid tinned copper wire 22-24 AWG,1,,Main-board links,0.00 (spare),,,,yes - feeder #9
+25,Electronics,Electrolytic capacitor 100 uF,1,>= 25 V,C1 across 12 V at J1,0.00 (spare),,,,yes - feeder #10
+26,Electronics,Resistor 10 kOhm,5,1/4 W,R1-R5 optional pull-ups to 3V3 (noise on the 20 ft run),0.00 (spare),,,,yes - feeder #14
+27,Electronics,Dupont jumper female-female,6,20 cm,J5 -> relay board,0.00 (spare),,,,yes - feeder #15
+28,Electronics,3-core thin wire,1,,Reservoir sensor extension,0.00 (spare),,,,yes - feeder #16
+29,Electronics,Heat-shrink tubing,1,,"Sensor lead joins, diode legs",0.00 (spare),,,,yes - feeder #17
+30,Hardware,M3 heat-set insert,4,4.0 mm hole,Enclosure lid bosses,0.00 (spare),,,,yes - feeder #24
+31,Hardware,M3 x 10 pan head,4,,Enclosure lid,0.00 (spare),,,,yes - feeder #23
+32,Hardware,M3 x 14 + M3 washers,4,,Sensor holder locks (top up from the M3 kit),0.00 (spare),,,,"yes - feeder #22, #25"
+33,Hardware,M4 x 20 knurled thumb screw + M4 nut,2,,Rim outlet clamps (one per tank),0.00 (spare),,,,"yes - feeder #26, #27"
+34,Hardware,Self-adhesive rubber pads,4,,Clamp jaws,0.00 (spare),,,,yes - feeder #28
+35,Adhesives,"Aquarium-safe silicone, CA glue, foam tape",1,,"Strain relief, sealing",0.00 (spare),,,,yes - feeder #29-#31
+36,Filament,ASA / PETG / TPU 95A,1,"~150 g ASA, ~120 g PETG, ~3 g TPU","Enclosure (ASA), wet/glass parts (PETG), sensor pads (TPU)",0.00 (spare),,,,yes - feeder #44-#46
+37,Power,USB data cable,1,,First flash,0.00 (spare),,,,yes - feeder #21
+,,TOTAL to buy (approx.),,,,~139,,,~131 without the reservoir sensor; +~10 if you need the XH crimp kit,

@@ -3,13 +3,14 @@
 // Select a part:  openscad -D 'part="sensor_holder"' -o out.stl ato_parts.scad
 // or run ./render_all.sh to export everything.
 //
-// Material: PETG for all parts (TPU for "sensor_pad").  4+ walls, 40%+ infill.
+// Material: PETG (enclosure: ASA, feeder spare #44), TPU for "sensor_pad".  4+ walls, 40%+ infill.
 // Tube sinker: 100% infill.
 // !! MEASURE your actual parts and edit the parameters below before printing !!
 // =============================================================================
 
-part = "all";   // sensor_base | sensor_holder | sensor_pad | outlet_clip | wall_clip |
-                // lid_bulkhead | lid_ring | tube_sinker | enclosure_base | enclosure_lid | all
+part = "all";   // sensor_base | sensor_holder | sensor_pad | outlet_clamp | outlet_clip | wall_clip |
+                // lid_bulkhead | lid_ring | tube_sinker | enclosure_base | enclosure_lid |
+                // coupon_main_pocket | all
 
 $fn = 64;
 eps = 0.01;
@@ -45,6 +46,13 @@ clip_out_drop = 22;  // outside leg length
 clip_in_drop  = 28;  // inside leg length
 clip_arm      = 22;  // how far the tube ring sits inward from the glass
 
+// ---------- rim outlet CLAMP (feeder spares #26 M4 thumb screw, #27 M4 nut, #28 pads) ----------
+glass_max  = 10.0;   // thickest glass / rim the clamp takes
+clamp_w    = 20;
+jaw_in_t   = 5;  jaw_out_t = 10;
+jaw_depth  = 25;
+m4_hole    = 4.4;  m4_nut_af = 7.0; m4_nut_t = 3.2;
+
 // ---------- reservoir lid bulkhead ----------
 hole_d     = 51;     // hole drilled in the stock bucket lid (2" hole saw = 50.8)
 lid_t      = 2.5;    // stock bucket lid thickness at the hole
@@ -56,16 +64,22 @@ box_L = 180; box_W = 110; box_H = 55;  // inner dimensions
 wall  = 2.4;
 relay_board   = [75, 55];  // 4ch relay module board size
 relay_holes   = [69.5, 49.5]; // its mounting-hole spacing (measure!)
-esp_w         = 28.5;      // ESP32 devkit board width (slides between rails)
-esp_l         = 52;
-buck_w        = 21.5;      // buck module width
-buck_l        = 44;
+// main board = the fish feeder's 50 x 70 perfboard (ESP32 DevKit in headers + MP1584 + connectors),
+// held in a snap pocket with the feeder's proven fit values (test coupon B)
+MAIN_L = 70.0; MAIN_W = 50.0; MAIN_T = 1.6;
+POCKET_CLR  = 0.15;        // board-to-pocket clearance per side
+POCKET_WALL = 1.2;
+SNAP_TAB_W  = 10.0;        // flexing tab width (two, middle of the long walls)
+SNAP_LIP    = 0.9;         // hook overhang from the wall
+MAIN_REST   = 4.0;         // board sits this high (clearance for the solder side)
+main_x0 = 92; main_y0 = 8; // pocket inner corner; ESP32 USB end toward +X
+INSERT_HOLE = 4.0; INSERT_DEPTH = 6.0;   // M3 heat-set inserts (feeder spares #24)
 pump_cut_d    = 28;        // wall cut-out for the pump motor (measure!)
 pump_ear_span = 40;        // pump mounting-ear hole spacing (measure!)
 pump_x        = [110, 158];// pump centres along the front wall
 gland_d       = 12.7;      // PG7 cable gland
 gland_x       = [30, 60, 90];
-dc_jack_d     = 8.0;       // panel-mount 5.5x2.1 jack (or pass the pigtail through a gland)
+dc_jack_d     = 8.2;       // feeder spare #19: panel-mount 5.5x2.1 jack, M8 thread
 
 // =============================================================================
 // Sensor mount: rail base (VHB to glass) + sliding holder, locked by 2x M3
@@ -143,6 +157,39 @@ module outlet_clip() {
             translate([ring_x, ring_y - 5, clip_w/2]) rotate([-90, 0, 0]) cylinder(d = ring_od, h = 10);
         }
         translate([ring_x, ring_y - 5 - eps, clip_w/2]) rotate([-90, 0, 0]) cylinder(d = tube_bore, h = 10 + 2*eps);
+    }
+}
+
+// =============================================================================
+// Rim outlet CLAMP: the fish feeder's thumb-screw clamp idea, for glass/rim up to glass_max.
+// Profile in XY (X across the glass, outside = -X, Y vertical), extruded clamp_w.
+// Inner jaw (water side) carries an arm with the tube ring at rim height (air gap).
+// The M4 nut drops into a slot from the top; the screw is turned from outside.
+// Stick a rubber pad (feeder spare #28) on the inner jaw face.
+// =============================================================================
+module outlet_clamp() {
+    ch = glass_max + 1;
+    ring_od = tube_bore + 5;
+    ring_x = ch + jaw_in_t + 18;
+    screw_y = -jaw_depth/2 - 1;
+    difference() {
+        union() {
+            linear_extrude(clamp_w) {
+                translate([-jaw_out_t, 0]) square([jaw_out_t + ch + jaw_in_t, clip_t]);    // top bridge
+                translate([-jaw_out_t, -jaw_depth]) square([jaw_out_t, jaw_depth]);     // outer jaw
+                translate([ch, -jaw_depth]) square([jaw_in_t, jaw_depth]);              // inner jaw
+                translate([ch, 0]) square([ring_x - ch, clip_t]);                       // arm (top level)
+                translate([ch + jaw_in_t, -6]) polygon([[0, 0], [6, 6], [0, 6]]);       // arm gusset
+            }
+            translate([ring_x, clip_t - 10, clamp_w/2]) rotate([-90, 0, 0]) cylinder(d = ring_od, h = 10);
+        }
+        // tube bore
+        translate([ring_x, clip_t - 10 - eps, clamp_w/2]) rotate([-90, 0, 0]) cylinder(d = tube_bore, h = 10 + 2*eps);
+        // M4 screw through the outer jaw
+        translate([-jaw_out_t - eps, screw_y, clamp_w/2]) rotate([0, 90, 0]) cylinder(d = m4_hole, h = jaw_out_t + 2*eps);
+        // nut slot from the top (nut bears on the outer material when tightened)
+        translate([-6.6, screw_y - m4_nut_af/cos(30)/2 - 0.2, clamp_w/2 - (m4_nut_af + 0.2)/2])
+            cube([m4_nut_t + 0.4, -screw_y + clip_t + m4_nut_af, m4_nut_af + 0.2]);
     }
 }
 
@@ -228,13 +275,28 @@ boss_d = 7;
 module standoff(h = 5) {
     difference() { cylinder(d = 6, h = h); translate([0, 0, 1]) cylinder(d = m3_tap, h = h); }
 }
-module rails(sep, len, h = 4) {
-    // two L-rails the board slides between (board edges sit in a 1.2 mm groove)
-    for (s = [-1, 1]) translate([s * (sep/2 + 1), len/2, 0])
-        difference() {
-            translate([-1.5, -len/2, 0]) cube([3, len, h + 1.5]);
-            translate([s > 0 ? -1.5 - eps : 0, -len/2 - eps, h - 1.6]) cube([1.5 + eps, len + 2*eps, 1.8]);
-        }
+// Snap pocket for the 50 x 70 main board. Origin = pocket inner corner on the floor.
+// Board rests on 4 corner pads (MAIN_REST high); two flexing tabs in the long walls hook over it.
+pk_L = MAIN_L + 2*POCKET_CLR; pk_W = MAIN_W + 2*POCKET_CLR;
+pk_H = MAIN_REST + MAIN_T + 2.6;
+module main_pocket() {
+    hook_z = MAIN_REST + MAIN_T + 0.1;
+    // walls, with slots that free the two tabs
+    difference() {
+        translate([-POCKET_WALL, -POCKET_WALL, 0]) cube([pk_L + 2*POCKET_WALL, pk_W + 2*POCKET_WALL, pk_H]);
+        translate([0, 0, -eps]) cube([pk_L, pk_W, pk_H + 2*eps]);
+        for (y = [-POCKET_WALL - eps, pk_W - eps]) for (sx = [-1, 1])
+            translate([pk_L/2 + sx*(SNAP_TAB_W/2 + 0.4) - 0.4, y, 1.5]) cube([0.8, POCKET_WALL + 2*eps, pk_H]);
+        // wire exits at the 4 corners
+        for (x = [-POCKET_WALL - eps, pk_L - 3.5 + eps], y = [-POCKET_WALL - eps, pk_W - eps])
+            translate([x, y, MAIN_REST + MAIN_T]) cube([3.5 + POCKET_WALL, POCKET_WALL + 2*eps, 5]);
+    }
+    // hooks on the tabs (45 deg lead-in on top)
+    for (side = [0, 1]) translate([pk_L/2 - SNAP_TAB_W/2, side ? pk_W : 0, hook_z])
+        mirror([0, side, 0]) rotate([90, 0, 90]) linear_extrude(SNAP_TAB_W)
+            polygon([[0, 0], [SNAP_LIP, 0], [0, SNAP_LIP + 1.2]]);
+    // corner rest pads
+    for (x = [0, pk_L - 6], y = [0, pk_W - 6]) translate([x, y, 0]) cube([6, 6, MAIN_REST]);
 }
 
 module enclosure_base() {
@@ -248,16 +310,14 @@ module enclosure_base() {
             for (x = [boss_d/2, box_L - boss_d/2], y = [boss_d/2, box_W - boss_d/2])
                 translate([x, y, 0]) difference() {
                     cylinder(d = boss_d, h = box_H);
-                    translate([0, 0, 5]) cylinder(d = m3_tap, h = box_H);
+                    translate([0, 0, box_H - INSERT_DEPTH]) cylinder(d = INSERT_HOLE, h = INSERT_DEPTH + eps);
                 }
             // relay board standoffs (board at x 9..84, y 9..64)
             for (dx = [-1, 1], dy = [-1, 1])
                 translate([9 + relay_board[0]/2 + dx*relay_holes[0]/2, 9 + relay_board[1]/2 + dy*relay_holes[1]/2, 0])
                     standoff(5);
-            // ESP32 rails (board slides in; USB end toward x+ for access through the lid)
-            translate([92 + esp_w/2, 6, 0]) rails(esp_w, esp_l);
-            // buck converter rails
-            translate([92 + buck_w/2 + 40, 6, 0]) rails(buck_w, buck_l);
+            // main board snap pocket (ESP32 USB end toward +X)
+            translate([main_x0, main_y0, 0]) main_pocket();
             // external mounting tabs
             for (x = [20, box_L - 20], y = [-wall - 10, box_W + wall])
                 translate([x - 8, y, -wall]) difference() {
@@ -296,9 +356,9 @@ module enclosure_lid() {
             translate([x, y, -3]) cylinder(d = m3_clear, h = 10);
         // vent slots above the relay board
         for (i = [0 : 7]) translate([15 + i*8, 18, -3]) cube([3, 40, 10]);
-        // LED window above the ESP32 + USB access slot
-        translate([92 + esp_w/2, 6 + esp_l - 12, -3]) cylinder(d = 5, h = 10);
-        translate([92 + esp_w/2 - 6, 6 + esp_l - 2, -3]) cube([12, 8, 10]);
+        // LED window + USB access slot above the ESP32's USB end (+X edge of the main board)
+        translate([main_x0 + pk_L - 12, main_y0 + pk_W/2 - 8, -3]) cylinder(d = 5, h = 10);
+        translate([main_x0 + pk_L - 8, main_y0 + pk_W/2 - 7, -3]) cube([14, 14, 10]);
     }
 }
 
@@ -306,7 +366,9 @@ module enclosure_lid() {
 if (part == "sensor_base")    sensor_base();
 if (part == "sensor_holder")  sensor_holder();
 if (part == "sensor_pad")     sensor_pad();
-if (part == "outlet_clip")    outlet_clip();
+if (part == "outlet_clamp")   outlet_clamp();
+if (part == "outlet_clip")    outlet_clip();      // fixed-fit alternative (measure rim_t)
+if (part == "coupon_main_pocket") { translate([-3, -3, -1.2]) cube([pk_L + 6, pk_W + 6, 1.2]); main_pocket(); }
 if (part == "wall_clip")      wall_clip();
 if (part == "lid_bulkhead")   lid_bulkhead();
 if (part == "lid_ring")       lid_ring();
@@ -317,7 +379,7 @@ if (part == "all") {          // preview layout only
     sensor_base();
     translate([60, 0, 0]) sensor_holder();
     translate([110, 0, 0]) sensor_pad();
-    translate([0, -60, 0]) outlet_clip();
+    translate([0, -60, 0]) outlet_clamp();
     translate([60, -60, 0]) wall_clip();
     translate([150, -60, 0]) lid_bulkhead();
     translate([230, -60, 0]) lid_ring();

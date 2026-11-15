@@ -1,2 +1,2 @@
-esphome/secrets.yaml
-esphome/.esphome/
+firmware/.pio/
+firmware/.vscode/

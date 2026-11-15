@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="20" y="30" font-size="20" font-weight="700" fill="#14212b">Tank ATO wiring: main board (feeder-style 50 x 70 perfboard) + relay board</text>
+  <text x="20" y="50" fill="#5d6b76">The pumps are switched only by the relays. The ESP32 just listens through the diodes.</text>
+
+  <!-- main board -->
+  <rect x="20" y="70" width="470" height="356" rx="8" fill="#f3f6f8" stroke="#14212b" stroke-width="2"/>
+  <text x="32" y="92" font-weight="700" fill="#14212b">MAIN BOARD 50 x 70 perfboard (snaps into the enclosure pocket)</text>
+
+  <rect x="200" y="110" width="270" height="110" rx="6" fill="#dbe3e8" stroke="#14212b"/>
+  <text x="335" y="132" text-anchor="middle" font-weight="700">ESP32 DevKit V1 (30-pin) in female headers</text>
+  <text x="335" y="152" text-anchor="middle">VIN 5V · GND · USB end at the +X edge</text>
+  <text x="335" y="174" text-anchor="middle" font-family="Consolas, monospace">GPIO32  GPIO33  GPIO25  GPIO26  GPIO27</text>
+  <text x="335" y="192" text-anchor="middle" fill="#5d6b76">A-FILL  A-HIGH  B-FILL  B-HIGH  RES</text>
+  <text x="335" y="210" text-anchor="middle" fill="#5d6b76">internal pull-ups (+ optional 10k: R1-R5)</text>
+
+  <rect x="40" y="110" width="140" height="44" rx="6" fill="#fff" stroke="#14212b"/>
+  <text x="110" y="130" text-anchor="middle" font-weight="700">J1 12V in</text>
+  <text x="110" y="146" text-anchor="middle" fill="#5d6b76">5.08 screw terminal</text>
+  <rect x="40" y="166" width="140" height="54" rx="6" fill="#fff" stroke="#14212b"/>
+  <text x="110" y="186" text-anchor="middle" font-weight="700">MP1584EN 5V</text>
+  <text x="110" y="202" text-anchor="middle" fill="#5d6b76">on 4 male pins</text>
+  <text x="110" y="215" text-anchor="middle" fill="#5d6b76">C1 100uF across 12V</text>
+
+  <rect x="200" y="236" width="270" height="44" rx="6" fill="#fff" stroke="#14212b"/>
+  <text x="335" y="255" text-anchor="middle" font-weight="700">D1-D5 Schottky (BAT43): anode -> GPIO</text>
+  <text x="335" y="271" text-anchor="middle" fill="#5d6b76">cathode (band) -> sensor OUT net</text>
+
+  <g font-family="Consolas, monospace" font-size="12">
+    <rect x="40" y="296" width="140" height="112" rx="6" fill="#fff" stroke="#14212b"/>
+    <text x="50" y="314" font-weight="700" font-family="Segoe UI, Arial">J2 Tank A (JST-XH 4)</text>
+    <text x="50" y="332">1 5V   2 GND</text><text x="50" y="348">3 A-FILL</text><text x="50" y="364">4 A-HIGH</text>
+    <text x="50" y="380" fill="#5d6b76">J3 Tank B: same</text>
+    <rect x="196" y="296" width="120" height="112" rx="6" fill="#fff" stroke="#14212b"/>
+    <text x="206" y="314" font-weight="700" font-family="Segoe UI, Arial">J4 Reservoir</text>
+    <text x="206" y="332">1 5V</text><text x="206" y="348">2 GND</text><text x="206" y="364">3 RES</text>
+    <rect x="332" y="296" width="140" height="112" rx="6" fill="#fff" stroke="#14212b"/>
+    <text x="342" y="314" font-weight="700" font-family="Segoe UI, Arial">J5 to relay board</text>
+    <text x="342" y="332">VCC 5V  GND</text><text x="342" y="348">IN1 A-FILL</text><text x="342" y="364">IN2 A-HIGH</text><text x="342" y="380">IN3 B-FILL</text><text x="342" y="396">IN4 B-HIGH</text>
+  </g>
+
+  <!-- relay board -->
+  <rect x="560" y="70" width="420" height="200" rx="8" fill="#e6f4f6" stroke="#0a7d8c" stroke-width="2"/>
+  <text x="572" y="92" font-weight="700" fill="#0a7d8c">4-CH 5V RELAY BOARD (low-level trigger, JD-VCC jumper ON)</text>
+  <g font-size="12">
+    <rect x="575" y="105" width="90" height="70" rx="5" fill="#fff" stroke="#0a7d8c"/><text x="620" y="125" text-anchor="middle" font-weight="700">R1</text><text x="620" y="142" text-anchor="middle">A-FILL</text><text x="620" y="160" text-anchor="middle" fill="#5d6b76">COM / NO</text>
+    <rect x="675" y="105" width="90" height="70" rx="5" fill="#fff" stroke="#0a7d8c"/><text x="720" y="125" text-anchor="middle" font-weight="700">R2</text><text x="720" y="142" text-anchor="middle">A-HIGH</text><text x="720" y="160" text-anchor="middle" fill="#5d6b76">COM / NO</text>
+    <rect x="775" y="105" width="90" height="70" rx="5" fill="#fff" stroke="#0a7d8c"/><text x="820" y="125" text-anchor="middle" font-weight="700">R3</text><text x="820" y="142" text-anchor="middle">B-FILL</text><text x="820" y="160" text-anchor="middle" fill="#5d6b76">COM / NO</text>
+    <rect x="875" y="105" width="90" height="70" rx="5" fill="#fff" stroke="#0a7d8c"/><text x="920" y="125" text-anchor="middle" font-weight="700">R4</text><text x="920" y="142" text-anchor="middle">B-HIGH</text><text x="920" y="160" text-anchor="middle" fill="#5d6b76">COM / NO</text>
+  </g>
+  <text x="575" y="200" fill="#14212b">Relay ON = its sensor is powered, healthy and DRY.</text>
+  <text x="575" y="218" fill="#14212b">Dead sensor / broken wire / no 5V = relay OFF = pump OFF.</text>
+  <text x="575" y="246" fill="#5d6b76">Dupont F-F: J5 to IN1-IN4, VCC, GND (feeder spare #15)</text>
+
+  <!-- pump power -->
+  <rect x="560" y="290" width="420" height="136" rx="8" fill="#fff" stroke="#14212b" stroke-width="2"/>
+  <text x="572" y="312" font-weight="700">PUMP POWER (12V, 22 AWG, off the main board, via Wagos)</text>
+  <g font-family="Consolas, monospace" font-size="12.5">
+    <text x="572" y="338">12V+ -> R1 COM, R1 NO -> R2 COM, R2 NO -> Pump A +</text>
+    <text x="572" y="358">12V+ -> R3 COM, R3 NO -> R4 COM, R4 NO -> Pump B +</text>
+    <text x="572" y="378">Pump A - , Pump B -  -> 12V GND</text>
+  </g>
+  <text x="572" y="404" fill="#5d6b76">DC jack (spare #19) -> Wagos -> pumps + J1</text>
+  <text x="572" y="418" fill="#5d6b76">Supply: spare #18, 12V >= 1.5A (load ~1A)</text>
+
+  <!-- sensors -->
+  <rect x="20" y="440" width="960" height="190" rx="8" fill="#fff" stroke="#14212b" stroke-width="2"/>
+  <text x="32" y="458" font-weight="700">SENSORS: XKC-Y25-NPN, taped to the OUTSIDE of the glass / bucket</text>
+  <g font-size="12.5">
+    <text x="32" y="482">brown = 5V   blue = GND   yellow = OUT   black = MODE: set so OUT pulls LOW when the sensor sees NO water (check on the bench)</text>
+    <text x="32" y="508" font-weight="700">Tank A (~2 ft):</text><text x="140" y="508">FILL at the water line, HIGH about 1/2" above. Both cables into a JST-XH 4 plug for J2 (5V and GND shared).</text>
+    <text x="32" y="530" font-weight="700">Tank B (20 ft):</text><text x="140" y="530">flat Cat6: 5V on 2 wires, GND on 2 wires, FILL, HIGH, 2 spare. XH 4 plug for J3. Join to the sensor leads with heat-shrink.</text>
+    <text x="32" y="552" font-weight="700">Reservoir:</text><text x="140" y="552">optional 5th sensor near the bottom of the bucket wall to J4 (extend with feeder spare #16, 3-core wire).</text>
+    <text x="32" y="582" fill="#5d6b76">Net example: A-FILL = J2 pin 3 = J5 IN1 = D1 cathode. D1 anode = GPIO32. The relay input and the ESP32 tap share the same sensor wire.</text>
+    <text x="32" y="604" fill="#5d6b76">Check the MP1584 output reads about 5.0 V before plugging in the ESP32 and relay board (same rule as the feeder).</text>
+  </g>
+</svg>
